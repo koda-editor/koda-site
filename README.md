@@ -2,66 +2,68 @@
 
 # koda-site
 
-Página do [Koda](https://github.com/koda-editor/koda-edit), um editor de código nativo e aberto feito em Rust. Em português e inglês, com um editor que funciona dentro da própria página.
+**English** | [Português](README.pt-BR.md)
 
-<p align="center"><img src="media/inicio.jpg" alt="Início da página do Koda, com o título Código gigante, editor leve" width="100%"></p>
+The page for [Koda](https://github.com/koda-editor/koda-edit), an open source native code editor written in Rust. In English and Portuguese, with an editor that works inside the page itself.
 
-**No ar:** [koda-editor.vercel.app](https://koda-editor.vercel.app)
+<p align="center"><img src="media/home.jpg" alt="Top of the Koda page, with the title Giant code, light editor" width="100%"></p>
+
+**Live:** [koda-editor.vercel.app](https://koda-editor.vercel.app/?lang=en)
 
 ---
 
-## Ver a página
+## View the page
 
-Requisito: Python 3. Não há instalação nem etapa de build.
+Requirement: Python 3. There is nothing to install and no build step.
 
 ```bash
 python -m http.server 4173 --bind 127.0.0.1 --directory site
 ```
 
-Abra `http://127.0.0.1:4173/?lang=pt` ou `http://127.0.0.1:4173/?lang=en`.
+Open `http://127.0.0.1:4173/?lang=en` or `http://127.0.0.1:4173/?lang=pt`.
 
 ---
 
-## Estrutura
+## Structure
 
 ```text
 koda-site/
-├── site/                      # Tudo o que vai para o ar
-│   ├── index.html             # Conteúdo nos dois idiomas (português no texto, inglês em data-en)
-│   ├── css/                   # Um arquivo por seção, sobre base.css
-│   ├── js/                    # Um arquivo por seção, sobre base.js
-│   ├── fonts/                 # Anybody e Instrument Sans, com as licenças OFL
-│   └── img/                   # Marca do Koda
-├── tests/                     # Playwright (Firefox, Chromium, WebKit) e Safari nativo
+├── site/                      # Everything that goes live
+│   ├── index.html             # Content in both languages (Portuguese in the text, English in data-en)
+│   ├── css/                   # One file per section, on top of base.css
+│   ├── js/                    # One file per section, on top of base.js
+│   ├── fonts/                 # Anybody and Instrument Sans, with their OFL licenses
+│   └── img/                   # Koda's mark and the link preview image
+├── tests/                     # Playwright (Firefox, Chromium, WebKit) and native Safari
 ├── docs/
-│   ├── architecture/          # ADRs do site
-│   └── publicacao.md          # O que conferir antes de publicar
-├── AGENTS.md                  # Regras para quem escreve código aqui
-└── media/                     # Imagens deste README
+│   ├── architecture/          # The site's ADRs (in Portuguese)
+│   └── publicacao.md          # How to publish and what to check first (in Portuguese)
+├── AGENTS.md                  # Rules for anyone writing code here (in Portuguese)
+└── media/                     # Images for this README
 ```
 
-| Seção | CSS | JavaScript |
+| Section | CSS | JavaScript |
 | --- | --- | --- |
-| Abertura | `stage.css` | `stage.js`, `glyphs.js` |
-| Pode mexer (editor de demonstração) | `workspace.css` | `workspace.js`, `editor.js`, `buffer.js` |
-| Agentes da demonstração | `agents.css` | `agents.js`, `agents-script.js` |
-| Velocidade | `speed.css` | `speed.js` |
-| Privacidade | `privacy.css` | `privacy.js` |
-| Do seu jeito | `tune.css` | `tune.js` |
-| Tráfego, janela e terminal | `quiet.css` | `quiet.js` |
+| Opening | `stage.css` | `stage.js`, `glyphs.js` |
+| Go on, touch it (demo editor) | `workspace.css` | `workspace.js`, `editor.js`, `buffer.js` |
+| Demo agents | `agents.css` | `agents.js`, `agents-script.js` |
+| Speed | `speed.css` | `speed.js` |
+| Privacy | `privacy.css` | `privacy.js` |
+| Your way | `tune.css` | `tune.js` |
+| Traffic, window and terminal | `quiet.css` | `quiet.js` |
 
 ---
 
-## Princípios
+## Principles
 
-- **Sem framework e sem build:** HTML, CSS e JavaScript. O que está em `site/` é o que vai para o ar.
-- **Sem rastreamento:** nenhum script, fonte ou imagem vem de outro servidor.
-- **Honesto:** o editor funciona de verdade; o terminal e o agente usam respostas prontas, e a página diz isso.
-- **Números com fonte:** as medições vêm de [docs/benchmarks](https://github.com/koda-editor/koda-edit/tree/main/docs/benchmarks) no repositório do editor.
+- **No framework, no build:** HTML, CSS and JavaScript. What is in `site/` is what goes live.
+- **No tracking:** no script, font or image comes from another server.
+- **Honest:** the editor really works; the terminal and the agent use canned answers, and the page says so.
+- **Numbers with a source:** the measurements come from [docs/benchmarks](https://github.com/koda-editor/koda-edit/tree/main/docs/benchmarks) in the editor's repository.
 
 ---
 
-## Testes
+## Tests
 
 ```bash
 cd tests
@@ -70,16 +72,16 @@ npx playwright install --only-shell chromium firefox webkit
 npm test
 ```
 
-O passo a passo para Safari e aparelho físico está em [tests/README.md](tests/README.md).
+The steps for Safari and a physical device are in [tests/README.md](tests/README.md).
 
 ---
 
-## Contribuir
+## Contributing
 
-Leia [CONTRIBUTING.md](CONTRIBUTING.md) e [AGENTS.md](AGENTS.md). As decisões ficam em [docs/architecture](docs/architecture).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Decisions are recorded in [docs/architecture](docs/architecture). These documents are in Portuguese.
 
 ---
 
-## Licença
+## License
 
-**MPL-2.0**, a mesma do editor. Veja [LICENSE](LICENSE). As fontes Anybody e Instrument Sans usam a SIL Open Font License 1.1, com os textos em `site/fonts/`.
+**MPL-2.0**, the same as the editor. See [LICENSE](LICENSE). The Anybody and Instrument Sans fonts use the SIL Open Font License 1.1, with the texts in `site/fonts/`.

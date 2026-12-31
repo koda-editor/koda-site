@@ -1,10 +1,12 @@
-# Testes do site
+# Site tests
 
-Na raiz do repositório, execute `python -m http.server 4173 --bind 127.0.0.1 --directory site` para visualizar a página. Confira `http://127.0.0.1:4173/?lang=pt` e `http://127.0.0.1:4173/?lang=en`. O editor de demonstração, o agente e o terminal funcionam localmente. As respostas do agente e do terminal são simuladas.
+**English** | [Português](README.pt-BR.md)
 
-## Testes automáticos
+From the root of the repository, run `python -m http.server 4173 --bind 127.0.0.1 --directory site` to view the page. Check `http://127.0.0.1:4173/?lang=en` and `http://127.0.0.1:4173/?lang=pt`. The demo editor, the agent and the terminal run locally. The agent and terminal answers are simulated.
 
-Com Node.js e Python 3 no PATH, execute os comandos na pasta `tests`.
+## Automated tests
+
+With Node.js and Python 3 on your PATH, run these commands in the `tests` folder.
 
 ```sh
 npm ci
@@ -12,19 +14,21 @@ npx playwright install --only-shell chromium firefox webkit
 npm test
 ```
 
-O Playwright inicia um servidor local se necessário. A suíte cobre Firefox desktop, Chromium com perfil Pixel 7 e WebKit com perfil iPhone 13. Para rodar apenas um projeto, use `npm test -- --project=webkit`.
+Playwright starts a local server if needed. The suite covers desktop Firefox, Chromium with a Pixel 7 profile and WebKit with an iPhone 13 profile. To run a single project, use `npm test -- --project=webkit`.
 
-A CI também abre o Safari nativo no macOS. Para reproduzir em um Mac, ative a automação remota no Safari, instale `selenium==4.38.0` em um ambiente virtual e rode `python safari.py`. O teste inicia seu próprio servidor na interface de loopback.
+To test the published page instead, set `SITE_URL=https://koda-editor.vercel.app`.
 
-## Aparelho físico
+CI also opens native Safari on macOS. To reproduce that on a Mac, turn on remote automation in Safari, install `selenium==4.38.0` in a virtual environment and run `python safari.py`. The test starts its own server on the loopback interface.
 
-Os perfis móveis não validam o teclado virtual nem o comportamento das barras de um aparelho real. Em um Android conectado por USB com depuração autorizada, use `adb reverse tcp:4173 tcp:4173` e abra `http://127.0.0.1:4173`. Ao terminar, remova o redirecionamento com `adb reverse --remove tcp:4173`.
+## Physical device
 
-- Role até “Você para, ele para.”. Confira o título abaixo do menu e o editor sem sobreposição nas duas orientações.
-- Abra o globo, troque o idioma e recarregue a página. Verifique o menu de seções.
-- Toque no código, digite com acentos, apague e feche o teclado. Teste o arraste da barra lateral e do divisor entre janela e terminal.
-- Role até a revisão de envio. Confira que a pergunta fica no computador até tocar em Enviar.
+The mobile profiles do not cover the virtual keyboard or how the browser bars behave on a real device. On an Android phone connected over USB with debugging authorized, use `adb reverse tcp:4173 tcp:4173` and open `http://127.0.0.1:4173`. When you finish, remove the redirect with `adb reverse --remove tcp:4173`.
 
-## Publicação
+- Scroll to "You stop, it stops." Check that the title sits below the menu and that nothing overlaps the editor in both orientations.
+- Open the globe, change the language and reload the page. Check the section menu.
+- Tap the code, type with accents, delete and close the keyboard. Try dragging the sidebar and the divider between window and terminal.
+- Scroll to the send review. Check that the question stays on the computer until you tap Send.
 
-Veja [docs/publicacao.md](../docs/publicacao.md). O workflow de testes não publica o site.
+## Publishing
+
+See [docs/publicacao.md](../docs/publicacao.md) (in Portuguese). The test workflow does not publish the site.
