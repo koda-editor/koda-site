@@ -1,6 +1,6 @@
 # AGENTS.md: regras do `koda-site`
 
-Regras para qualquer pessoa ou agente de IA que mude este repositório. A governança do editor fica no `AGENTS.md` do [koda-edit](https://github.com/daniyusk/koda-edit).
+Regras para qualquer pessoa ou agente de IA que mude este repositório. A governança do editor fica no `AGENTS.md` do [koda-edit](https://github.com/koda-editor/koda-edit).
 
 ---
 

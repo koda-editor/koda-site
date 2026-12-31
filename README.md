@@ -2,11 +2,11 @@
 
 # koda-site
 
-Página do [Koda](https://github.com/daniyusk/koda-edit), um editor de código nativo e aberto feito em Rust. Em português e inglês, com um editor que funciona dentro da própria página.
+Página do [Koda](https://github.com/koda-editor/koda-edit), um editor de código nativo e aberto feito em Rust. Em português e inglês, com um editor que funciona dentro da própria página.
 
 <p align="center"><img src="media/inicio.jpg" alt="Início da página do Koda, com o título Código gigante, editor leve" width="100%"></p>
 
-> **Ainda não publique.** A página mostra os Agentes, que só chegam à `main` do editor com os PRs [koda-edit#15](https://github.com/daniyusk/koda-edit/pull/15) e [koda-edit#16](https://github.com/daniyusk/koda-edit/pull/16). Veja [docs/publicacao.md](docs/publicacao.md).
+> **Ainda não publicada.** O endereço ainda não foi escolhido. Antes de publicar, siga [docs/publicacao.md](docs/publicacao.md).
 
 ---
 
@@ -57,7 +57,7 @@ koda-site/
 - **Sem framework e sem build:** HTML, CSS e JavaScript. O que está em `site/` é o que vai para o ar.
 - **Sem rastreamento:** nenhum script, fonte ou imagem vem de outro servidor.
 - **Honesto:** o editor funciona de verdade; o terminal e o agente usam respostas prontas, e a página diz isso.
-- **Números com fonte:** as medições vêm de [docs/benchmarks](https://github.com/daniyusk/koda-edit/tree/main/docs/benchmarks) no repositório do editor.
+- **Números com fonte:** as medições vêm de [docs/benchmarks](https://github.com/koda-editor/koda-edit/tree/main/docs/benchmarks) no repositório do editor.
 
 ---
 

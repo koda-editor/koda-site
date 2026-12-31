@@ -6,6 +6,6 @@
 4. Rode os testes ([tests/README.md](tests/README.md)).
 5. Abra um PR com um assunto só. Diga o que mudou, como conferiu e o que não conferiu.
 
-Mudança no editor, nos Agentes ou nas medições vai para o [koda-edit](https://github.com/daniyusk/koda-edit).
+Mudança no editor, nos Agentes ou nas medições vai para o [koda-edit](https://github.com/koda-editor/koda-edit).
 
 As contribuições são distribuídas sob a [MPL-2.0](LICENSE).
