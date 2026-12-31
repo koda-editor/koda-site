@@ -1,11 +1,30 @@
 # Publicação
 
-O diretório publicado é `site/`. Não há deploy automático e o endereço ainda não foi escolhido.
+A página está em [koda-editor.vercel.app](https://koda-editor.vercel.app), no projeto `koda-editor` do Vercel. O diretório publicado é `site/`; os cabeçalhos de segurança ficam em `vercel.json`.
 
-## Antes da primeira publicação
+Não há deploy automático: a `main` só vai para o ar quando alguém publica.
 
-- [x] Os Agentes estão na `main` do editor.
-- [x] O link "Guia dos Agentes" do rodapé abre (`docs/AGENTS-IA.md` na `main` do editor).
-- [ ] Os comandos da seção "Compile e abra" foram executados em um clone limpo, com e sem `--features agents`.
-- [ ] As medições da seção de velocidade ainda batem com `docs/benchmarks` do editor.
+## Publicar uma mudança
+
+Requisito: acesso ao projeto no Vercel. Na primeira vez, rode `vercel link` e escolha `koda-editor`.
+
+```bash
+vercel deploy --prod
+```
+
+Depois, teste a página publicada:
+
+```bash
+cd tests
+SITE_URL=https://koda-editor.vercel.app npx playwright test --workers=2
+```
+
+## Antes de publicar
+
 - [ ] Os testes passaram na CI, inclusive no Safari.
+- [ ] As medições da seção de velocidade batem com `docs/benchmarks` do editor.
+- [ ] Os comandos da seção "Compile e abra" funcionam em um clone limpo, com e sem `--features agents`.
+
+## Se o endereço mudar
+
+Troque `koda-editor.vercel.app` em `site/index.html`, `README.md` e nesta página, no perfil da organização e nos repositórios.

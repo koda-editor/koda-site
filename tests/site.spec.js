@@ -2,14 +2,17 @@ const { test, expect } = require('@playwright/test');
 
 const pageErrors = new WeakMap();
 
-test.beforeEach(async ({ page }) => {
-  const errors = [];
+test.beforeEach(async ({ page, baseURL }) => {
+  const errors = [], home = new URL(baseURL).hostname;
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => {
-    if (new URL(request.url()).hostname !== '127.0.0.1') errors.push(request.url());
+    if (new URL(request.url()).hostname !== home) errors.push(request.url());
   });
   page.on('response', response => {
     if (!response.ok() && response.status() !== 304) errors.push(response.url());
+  });
+  page.on('console', message => {
+    if (/content.security.policy/i.test(message.text())) errors.push(message.text());
   });
   pageErrors.set(page, errors);
 });

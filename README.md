@@ -6,7 +6,7 @@ Página do [Koda](https://github.com/koda-editor/koda-edit), um editor de códig
 
 <p align="center"><img src="media/inicio.jpg" alt="Início da página do Koda, com o título Código gigante, editor leve" width="100%"></p>
 
-> **Ainda não publicada.** O endereço ainda não foi escolhido. Antes de publicar, siga [docs/publicacao.md](docs/publicacao.md).
+**No ar:** [koda-editor.vercel.app](https://koda-editor.vercel.app)
 
 ---
 
