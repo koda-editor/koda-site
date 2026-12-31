@@ -4,7 +4,7 @@ Na raiz do repositório, execute `python -m http.server 4173 --bind 127.0.0.1 --
 
 ## Testes automáticos
 
-Com Node.js e Python 3 no PATH, execute os comandos na pasta `tests/site`.
+Com Node.js e Python 3 no PATH, execute os comandos na pasta `tests`.
 
 ```sh
 npm ci
@@ -27,4 +27,4 @@ Os perfis móveis não validam o teclado virtual nem o comportamento das barras 
 
 ## Publicação
 
-O diretório estático é `site/`. Antes de publicar, confirme que `docs/AGENTS-IA.md` e o suporte aos Agentes já chegaram à `main`. O workflow de testes não publica o site.
+Veja [docs/publicacao.md](../docs/publicacao.md). O workflow de testes não publica o site.

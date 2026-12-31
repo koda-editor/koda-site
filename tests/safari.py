@@ -43,7 +43,7 @@ def check_site(driver, url):
 
 
 if __name__ == "__main__":
-    site = Path(__file__).resolve().parents[2] / "site"
+    site = Path(__file__).resolve().parents[1] / "site"
     handler = partial(SimpleHTTPRequestHandler, directory=str(site))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         Thread(target=server.serve_forever, daemon=True).start()

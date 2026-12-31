@@ -1,17 +1,10 @@
-name: Site
+name: CI
 
 on:
-  pull_request:
-    paths:
-      - 'site/**'
-      - 'tests/site/**'
-      - '.github/workflows/site.yml'
   push:
     branches: [main]
-    paths:
-      - 'site/**'
-      - 'tests/site/**'
-      - '.github/workflows/site.yml'
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -23,7 +16,7 @@ jobs:
     timeout-minutes: 12
     defaults:
       run:
-        working-directory: tests/site
+        working-directory: tests
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
         with:
@@ -46,4 +39,4 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/safari"
           source "$RUNNER_TEMP/safari/bin/activate"
           python -m pip install selenium==4.38.0
-          python tests/site/safari.py
+          python tests/safari.py
