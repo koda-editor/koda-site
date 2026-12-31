@@ -104,7 +104,7 @@
     <div class="tours" role="group" aria-label="Veja uma ação" data-en-label="Watch an action">
       <button type="button" data-tour="agente" data-en="Ask the agent">Pedir ao agente</button><button type="button" data-tour="cursores" data-en="Edit two lines at once">Editar duas linhas juntas</button><button type="button" data-tour="arquivo" data-en="Go to a file">Ir para um arquivo</button><button type="button" data-tour="terminal" data-en="Run the tests">Rodar os testes</button>
     </div>
-    <p class="note" data-en="A demo built for this page: the editor works, while the terminal and the agent use ready-made answers. In the app, you choose a local model or an API.">Demonstração feita para esta página: o editor funciona, e o terminal e o agente usam respostas prontas. No app, você escolhe um modelo local ou uma API.</p>
+    <p class="note" data-en="A demo built for this page: the editor works, while the terminal and the agent use ready-made answers. In the app, the agents are optional and you choose a local model or an API.">Demonstração feita para esta página: o editor funciona, e o terminal e o agente usam respostas prontas. No app, os agentes são opcionais e você escolhe um modelo local ou uma API.</p>
   </div>
 </section>
 
@@ -166,7 +166,7 @@
       <div class="cmd"><pre tabindex="0" aria-label="Comandos" data-en-label="Commands"><code><span>git clone https://github.com/daniyusk/koda-edit</span>
 <span>cd koda-edit</span>
 <span>cargo run --release --locked -p koda-app --bin koda</span></code></pre><button type="button" class="btn lime" id="copiar"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy commands">Copiar comandos</span></button></div>
-      <p class="note" data-en="For the terminal version, replace the last line with &lt;code&gt;cargo run --release --locked -p koda-tui&lt;/code&gt;.">Para a versão de terminal, troque a última linha por <code>cargo run --release --locked -p koda-tui</code>.</p>
+      <p class="note" data-en="For the terminal version, replace the last line with &lt;code&gt;cargo run --release --locked -p koda-tui&lt;/code&gt;. To include the agents, add &lt;code&gt;--features agents&lt;/code&gt; to the desktop command.">Para a versão de terminal, troque a última linha por <code>cargo run --release --locked -p koda-tui</code>. Para incluir os agentes, acrescente <code>--features agents</code> ao comando do desktop.</p>
     </div>
   </div>
 </section>
